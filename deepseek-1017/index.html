@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0C07">
+  <title>KINETIQ — Shoes that wake up with you.</title>
+  <meta name="description" content="KINETIQ builds living footwear for 2047: self-lacing runners, levitating soles, mood-reactive uppers and boots made from lunar salvage. Meet Pip, your SoleOS concierge.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to the shop</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12.5h-15L5.5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15 3.5 8.9A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8.5 2.3C20.5 15 12 20.5 12 20.5Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6"/><path d="M8 6h10v10"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2.5-7.5L3 11Z"/><path d="m10.5 13.5 5-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h11"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.4 1.2 6.2L12 17.2l-5.6 2.9 1.2-6.2L3 9.5l6.3-.8L12 3Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M19 5l-3.5 3.5M8.5 15.5 5 19"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 14c3 0 3-4 6-4s3 4 6 4 3-4 6-4 3 4 6 4"/><path d="M2 19c3 0 3-4 6-4s3 4 6 4 3-4 6-4 3 4 6 4" opacity=".5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><circle cx="17" cy="5" r="1"/><circle cx="20" cy="8" r=".7"/></symbol>
+  </svg>
+
+  <div class="noise" aria-hidden="true"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+  <div class="ticker" role="region" aria-label="Store announcements">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>Free orbital shipping over $250</span><span class="ticker__sep">✳</span>
+        <span>Drop 014 — Solstice Hour — <b>live</b></span><span class="ticker__sep">✳</span>
+        <span>AI-fit scans in 12 cities</span><span class="ticker__sep">✳</span>
+        <span>Laces are legacy technology</span><span class="ticker__sep">✳</span>
+        <span>Pip is awake <i class="live-dot live-dot--sm"></i></span><span class="ticker__sep">✳</span>
+      </div>
+      <div class="ticker__group" aria-hidden="true">
+        <span>Free orbital shipping over $250</span><span class="ticker__sep">✳</span>
+        <span>Drop 014 — Solstice Hour — <b>live</b></span><span class="ticker__sep">✳</span>
+        <span>AI-fit scans in 12 cities</span><span class="ticker__sep">✳</span>
+        <span>Laces are legacy technology</span><span class="ticker__sep">✳</span>
+        <span>Pip is awake <i class="live-dot live-dot--sm"></i></span><span class="ticker__sep">✳</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="head" id="siteHead">
+    <div class="head__inner">
+      <a class="brand" href="#top" aria-label="KINETIQ home">
+        <svg class="brand__mark" viewBox="0 0 46 32" aria-hidden="true">
+          <path d="M2 22c0-6 4-9.5 9.5-10.5L15 5l5 2-2.6 6c6 1 9.6 4.1 9.6 10H2Z" fill="currentColor"/>
+          <path d="M2 24.5h28V29H2z" fill="#D9FF43"/>
+        </svg>
+        <span class="brand__type">KINETIQ<span>Sole Labs · 2047</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link" href="#shop">Shop<i>01</i></a>
+        <a class="nav__link" href="#drops">Drops<i>02</i></a>
+        <a class="nav__link" href="#lab">The Lab<i>03</i></a>
+        <a class="nav__link" href="#voices">Voices<i>04</i></a>
+      </nav>
+
+      <form class="head-search" id="headSearch" role="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="headSearchInput">Search the KINETIQ floor</label>
+        <input id="headSearchInput" name="q" type="search" placeholder="Search the floor" autocomplete="off">
+        <kbd>↵</kbd>
+      </form>
+
+      <div class="head__actions">
+        <button class="icon-btn head-search-btn" type="button" aria-label="Open search" data-search-toggle>
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Open wishlist" data-open-wishlist>
+          <svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span class="count" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Open shopping bag" data-open-cart>
+          <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="count count--bag" id="cartCount">0</span>
+        </button>
+        <button class="pip-cta" type="button" data-open-pip>
+          <span class="pip-cta__dot"></span> Ask Pip
+        </button>
+        <button class="icon-btn burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" id="burger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mnav" id="mobileMenu" aria-hidden="true">
+    <div class="mnav__inner">
+      <nav aria-label="Mobile navigation">
+        <a href="#shop"><span>01</span> Shop</a>
+        <a href="#drops"><span>02</span> Drops</a>
+        <a href="#lab"><span>03</span> The Lab</a>
+        <a href="#voices"><span>04</span> Voices</a>
+        <a href="#newsletter"><span>05</span> Field signal</a>
+      </nav>
+      <form class="mnav__search" id="mobileSearch" role="search">
+        <label class="sr-only" for="mobileSearchInput">Search products</label>
+        <input id="mobileSearchInput" type="search" placeholder="Search shoes, tech, vibes…" autocomplete="off">
+        <button class="btn btn--acid btn--sm" type="submit">Search</button>
+      </form>
+      <div class="mnav__foot">
+        <p>Neo-Kyoto flagship<br>Level 7, Shibuya Vertical<br>09:00–23:00 JST, daily</p>
+        <button class="btn btn--ghost btn--full" type="button" data-open-pip><span class="pip-cta__dot"></span> Talk to Pip</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="live-dot"></span> Solstice drop · 014 <span class="eyebrow__slash">/</span> live now</p>
+          <h1>Shoes that<br><em>wake up</em><br><span class="outline">with you.</span></h1>
+          <p class="lede">KINETIQ makes footwear for the year 2047 — self-lacing runners, levitating soles, and uppers that react to your pulse. Built in Neo-Kyoto. Worn wherever gravity is optional.</p>
+          <div class="hero__cta">
+            <a class="btn btn--acid" href="#shop">Shop the floor <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <button class="btn btn--ghost" type="button" data-open-pip><span class="pip-cta__dot"></span> Meet Pip, your fit AI</button>
+          </div>
+          <div class="hero__proof">
+            <div class="stars" aria-label="Rated 4.9 out of 5">
+              <svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg>
+            </div>
+            <p><strong>4.9</strong> from 2,318 verified feet <span class="hero__proof-sep">/</span> 30-day gravity-back returns</p>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage__halo" aria-hidden="true"></div>
+          <svg class="stage__words" viewBox="0 0 460 460" aria-hidden="true">
+            <defs><path id="ringPath" d="M230,230 m-184,0 a184,184 0 1,1 368,0 a184,184 0 1,1 -368,0"/></defs>
+            <text><textPath href="#ringPath">SELF-LACING · LEVITATING · CLIMATE-ADAPTIVE · MOOD-REACTIVE · LUNAR-SALVAGED · </textPath></text>
+          </svg>
+          <div class="stage__tilt" id="heroTilt">
+            <div class="stage__float">
+              <div class="stage__shoe" id="heroShoe">
+                <noscript><p class="no-script">JavaScript is required to render the shoe. It is worth it.</p></noscript>
+              </div>
+            </div>
+          </div>
+          <span class="chip chip--1" aria-hidden="true"><span class="chip__dot"></span> SoleOS 4.1</span>
+          <span class="chip chip--2" aria-hidden="true">AI-FIT <b>98.7%</b></span>
+          <span class="chip chip--3" aria-hidden="true">◈ Levitating outsole</span>
+
+          <div class="livefeed" aria-label="Live store activity">
+            <div class="livefeed__top"><span class="live-dot live-dot--sm"></span> Live floor <span id="liveCount" class="livefeed__count">2,318</span></div>
+            <p class="livefeed__line" id="liveLine"><strong>Yara O.</strong> in Neo-Kyoto <span>secured</span> <em>Halo Drift</em></p>
+            <div class="livefeed__bar"><i id="liveBar"></i></div>
+            <span class="livefeed__ago" id="liveAgo">just now</span>
+          </div>
+
+          <div class="stage__plate">
+            <div>
+              <span class="mono">Featured / <span id="heroIndex">01</span></span>
+              <button class="stage__name" id="heroNameBtn" type="button">Aero Loop 01</button>
+            </div>
+            <div class="stage__plate-right">
+              <strong id="heroPrice">$248</strong>
+              <button class="icon-btn icon-btn--sm" type="button" id="heroQuick" aria-label="Quick view featured shoe">
+                <svg class="ic" aria-hidden="true"><use href="#i-arrow-ne"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="stage__colorways" id="heroColors" aria-label="Featured colourways"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats" aria-label="Brand statistics">
+          <div class="stats__item"><span class="stats__value"><b data-count="2318" data-format="comma">0</b><i>+</i></span><span class="stats__label">verified feet, zero blisters</span></div>
+          <div class="stats__item"><span class="stats__value"><b data-count="12">0</b><i>×</i></span><span class="stats__label">sensors in every sole</span></div>
+          <div class="stats__item"><span class="stats__value"><b data-count="38">0</b><i>%</i></span><span class="stats__label">reclaimed lunar regolith</span></div>
+          <div class="stats__item"><span class="stats__value"><b data-count="6">0</b><i>s</i></span><span class="stats__label">to lace up, hands-free</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Walking is optional <i>✳</i> Gravity is a suggestion <i>✳</i> Laces are legacy tech <i>✳</i> Built for 2047 <i>✳</i></span>
+        <span>Walking is optional <i>✳</i> Gravity is a suggestion <i>✳</i> Laces are legacy tech <i>✳</i> Built for 2047 <i>✳</i></span>
+      </div>
+    </div>
+
+    <section class="section drops" id="drops">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="kicker"><span class="live-dot"></span> Drop calendar</p>
+            <h2>The next drop<br>is <em>breathing.</em></h2>
+          </div>
+          <p class="section-head__side">Numbered runs. No restocks. Each pair is fabricated in Neo-Kyoto and assigned a gravity rating before it leaves the floor.</p>
+        </header>
+
+        <div class="drop-grid">
+          <article class="drop-hero reveal">
+            <div class="drop-hero__copy">
+              <div class="drop-hero__top"><span class="tag tag--flare">Live now</span><span class="mono">Drop 014 / 300 pairs</span></div>
+              <h3>Solstice <em>Hour</em></h3>
+              <p>Halo Drift in three sun-bleached colourways. Four millimetres of levitation, a six-second lace cinch, and a tiny motor that hums when it is happy.</p>
+              <div class="countdown" id="countdown" role="timer" aria-label="Time remaining in the Solstice Hour drop">
+                <div><strong id="cdDays">00</strong><span>days</span></div>
+                <i>:</i>
+                <div><strong id="cdHours">00</strong><span>hrs</span></div>
+                <i>:</i>
+                <div><strong id="cdMins">00</strong><span>min</span></div>
+                <i>:</i>
+                <div><strong id="cdSecs">00</strong><span>sec</span></div>
+              </div>
+              <p class="drop-hero__note"><span class="live-dot live-dot--sm"></span> <span id="dropStatus">Closes when the counter hits zero.</span></p>
+              <div class="drop-hero__actions">
+                <button class="btn btn--acid" type="button" data-drop-filter="Runners">Shop the drop <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="btn btn--ghost" type="button" id="remindBtn">Remind me</button>
+              </div>
+            </div>
+            <div class="drop-hero__art" id="dropArt"></div>
+          </article>
+
+          <div class="drop-side">
+            <article class="drop-mini reveal">
+              <div class="drop-mini__copy">
+                <div class="drop-mini__top"><span class="mono">Drop 015</span><span class="tag tag--ghost">31 Dec</span></div>
+                <h3>Chroma <em>Static</em></h3>
+                <p>A live colour-mixing booth in Neo-Kyoto. Wear the mood, then change it.</p>
+                <button class="text-btn" type="button" data-drop-filter="Street">Preview the drop <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="drop-mini__art" data-drop-art="chroma-88" data-color="1"></div>
+            </article>
+            <article class="drop-mini reveal">
+              <div class="drop-mini__copy">
+                <div class="drop-mini__top"><span class="mono">Drop 016</span><span class="tag tag--ghost">18 Jan</span></div>
+                <h3>Lunar <em>Salvage</em></h3>
+                <p>Boots built from the 2046 orbital clean-up. Certified moon dust.</p>
+                <button class="text-btn" type="button" data-drop-filter="Boots">Preview the drop <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="drop-mini__art" data-drop-art="luna-tread" data-color="1"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop" id="shop">
+      <div class="container">
+        <header class="section-head section-head--shop reveal">
+          <div>
+            <p class="kicker">The floor / 14 pairs</p>
+            <h2>Pick a pair.<br>Let it <em>learn you.</em></h2>
+          </div>
+          <p class="section-head__side">Filter the floor, scan the tech, or ask Pip to do the emotional labour of choosing. Every pair ships with a lifetime of free re-fits.</p>
+        </header>
+
+        <div class="shop__toolbar reveal">
+          <div class="chips" id="categoryChips" role="group" aria-label="Filter by category">
+            <button class="chip-btn is-active" type="button" data-cat="All" aria-pressed="true">All <span>14</span></button>
+            <button class="chip-btn" type="button" data-cat="Runners" aria-pressed="false">Runners <span>4</span></button>
+            <button class="chip-btn" type="button" data-cat="Street" aria-pressed="false">Street <span>3</span></button>
+            <button class="chip-btn" type="button" data-cat="Court" aria-pressed="false">Court <span>2</span></button>
+            <button class="chip-btn" type="button" data-cat="Boots" aria-pressed="false">Boots <span>3</span></button>
+            <button class="chip-btn" type="button" data-cat="Concept" aria-pressed="false">Concept <span>2</span></button>
+          </div>
+          <div class="filters">
+            <label class="field field--search">
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="sr-only">Search products</span>
+              <input id="shopSearch" type="search" placeholder="Search the floor…" autocomplete="off">
+            </label>
+            <label class="select">
+              <span>Size</span>
+              <select id="sizeFilter" aria-label="Filter by size">
+                <option value="all">Any</option>
+                <option value="6">US 6</option><option value="7">US 7</option><option value="8">US 8</option>
+                <option value="9">US 9</option><option value="10">US 10</option><option value="11">US 11</option>
+                <option value="12">US 12</option><option value="13">US 13</option><option value="14">US 14</option>
+              </select>
+            </label>
+            <label class="select">
+              <span>Sort</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low → high</option>
+                <option value="price-desc">Price: high → low</option>
+                <option value="rating">Top rated</option>
+                <option value="newest">Newest</option>
+              </select>
+            </label>
+            <button class="text-btn" type="button" id="clearFilters">Reset</button>
+          </div>
+        </div>
+
+        <div class="shop__meta">
+          <p id="resultCount" aria-live="polite">14 pairs on the floor</p>
+          <p class="hint"><span class="live-dot live-dot--sm"></span> stock moves live · hover a pair for quick view</p>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__orb" aria-hidden="true">◌</div>
+          <h3>Nothing on this shelf.</h3>
+          <p>Your filters are a little too avant-garde. Pip can suggest a pair, or you can reset the floor.</p>
+          <div class="empty__actions">
+            <button class="btn btn--acid" type="button" id="emptyReset">Reset the floor</button>
+            <button class="btn btn--ghost" type="button" data-open-pip>Ask Pip for help</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lab" id="lab">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="kicker">The lab / applied futures</p>
+            <h2>Four inventions between<br>you and the <em>pavement.</em></h2>
+          </div>
+          <p class="section-head__side">Nothing here is a rendering. Every number below ships inside the shoe, and every shoe is tested by a human who hates blisters.</p>
+        </header>
+
+        <div class="lab-grid">
+          <article class="lab-card lab-card--wide reveal" style="--accent: var(--acid)">
+            <div class="lab-card__head">
+              <span class="lab-icon"><svg class="ic"><use href="#i-chip"/></svg></span>
+              <span class="mono">01 / Sole control</span>
+            </div>
+            <div class="lab-card__body">
+              <h3>SoleOS <em>4.1</em></h3>
+              <p>A twelve-sensor gait core that samples your stride 120 times a second. It learns how you land, then quietly fixes the parts you would rather not think about.</p>
+            </div>
+            <div class="lab-card__meters">
+              <div class="meter">
+                <div class="meter__top"><span>Adaptive response</span><strong><b data-count="120">0</b> Hz</strong></div>
+                <div class="bar"><i style="--fill:96%"></i></div>
+              </div>
+              <div class="meter">
+                <div class="meter__top"><span>Fit confidence</span><strong><b data-count="98">0</b>.7%</strong></div>
+                <div class="bar"><i style="--fill:88%"></i></div>
+              </div>
+            </div>
+            <div class="lab-ring" aria-hidden="true"><span></span><span></span><span></span><b>12×</b></div>
+          </article>
+
+          <article class="lab-card reveal" style="--accent: var(--flare)">
+            <div class="lab-card__head">
+              <span class="lab-icon"><svg class="ic"><use href="#i-spark"/></svg></span>
+              <span class="mono">02 / Surface</span>
+            </div>
+            <div class="lab-card__body">
+              <h3>Chroma<em>Weave</em></h3>
+              <p>Sixteen million state colours, woven into the upper. Your body heat and the streetlight do the styling.</p>
+            </div>
+            <div class="lab-bignum"><b data-count="16" data-suffix="M">0M</b><span>state colours</span></div>
+            <div class="bar"><i style="--fill:76%"></i></div>
+          </article>
+
+          <article class="lab-card reveal" style="--accent: var(--mint)">
+            <div class="lab-card__head">
+              <span class="lab-icon"><svg class="ic"><use href="#i-wave"/></svg></span>
+              <span class="mono">03 / Closure</span>
+            </div>
+            <div class="lab-card__body">
+              <h3>Holo<em>Lace</em></h3>
+              <p>No knot. No bow. A six-second cinch that tightens as you accelerate and releases when you stop.</p>
+            </div>
+            <div class="lab-bignum"><b data-count="6" data-suffix="s">0s</b><span>to hands-free</span></div>
+            <div class="bar"><i style="--fill:64%"></i></div>
+          </article>
+
+          <article class="lab-card lab-card--wide lab-card--lunar reveal" style="--accent: var(--bone)">
+            <div class="lab-card__head">
+              <span class="lab-icon"><svg class="ic"><use href="#i-moon"/></svg></span>
+              <span class="mono">04 / Material</span>
+            </div>
+            <div class="lab-card__body">
+              <h3>Lunar <em>Foam</em></h3>
+              <p>Our midsoles contain 38% reclaimed regolith from the 2046 orbital clean-up. Moon dust, but useful. Softer than it has any right to be, and certified free of space junk.</p>
+            </div>
+            <div class="lab-card__meters">
+              <div class="meter">
+                <div class="meter__top"><span>Reclaimed regolith</span><strong><b data-count="38">0</b>%</strong></div>
+                <div class="bar"><i style="--fill:38%"></i></div>
+              </div>
+              <div class="meter">
+                <div class="meter__top"><span>Landfill diverted</span><strong><b data-count="92">0</b>%</strong></div>
+                <div class="bar"><i style="--fill:92%"></i></div>
+              </div>
+            </div>
+            <div class="lab-orbit" aria-hidden="true"><i></i><span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section voices" id="voices">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="kicker">Voices / verified feet</p>
+            <h2>Reviews from people<br>who <em>walked away.</em></h2>
+          </div>
+          <p class="section-head__side">Pulled from 2,318 verified owners across 47 cities. Unedited, apart from the one person who tried to leave a 1-star review about the shoe being “too comfortable”.</p>
+        </header>
+
+        <div class="voice-grid">
+          <figure class="voice voice--feature reveal">
+            <div class="voice__stars" aria-label="5 out of 5 stars">
+              <svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“The laces tied themselves while I was still holding coffee. I have not been this impressed by an inanimate object since the moon got a second Starbucks.”</blockquote>
+            <figcaption>
+              <span class="avatar" style="--av: var(--acid)">YO</span>
+              <span><strong>Yara Okafor</strong><small>Neo-Kyoto · Halo Drift</small></span>
+              <span class="verified"><svg class="ic"><use href="#i-check"/></svg> Verified</span>
+            </figcaption>
+          </figure>
+
+          <figure class="voice reveal">
+            <div class="voice__stars" aria-label="5 out of 5 stars">
+              <svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“I have wider feet than an average doorframe. The AI-fit scan got it right first try, which my old cobbler never managed in nine years.”</blockquote>
+            <figcaption>
+              <span class="avatar" style="--av: var(--flare)">MK</span>
+              <span><strong>Milo Kaufmann</strong><small>Berlin · Vector Court</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="voice reveal">
+            <div class="voice__stars" aria-label="5 out of 5 stars">
+              <svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“Wore the Luna Treads through a Reykjavík ice storm. Toes warm. Ego warmer. The sole literally cleans itself on the way in.”</blockquote>
+            <figcaption>
+              <span class="avatar" style="--av: var(--mint)">JS</span>
+              <span><strong>Júnía Sigrún</strong><small>Reykjavík · Luna Tread</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="voice voice--wide reveal">
+            <div class="voice__stars" aria-label="4 out of 5 stars">
+              <svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic ic--muted"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“Chroma 88 turned flare-orange during my thesis defence. Correct emotional support. One star withheld because it now turns orange whenever I see my supervisor.”</blockquote>
+            <figcaption>
+              <span class="avatar" style="--av: var(--bone)">TR</span>
+              <span><strong>Theo Rhee</strong><small>Seoul Vertical · Chroma 88</small></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="press reveal">
+          <span class="press__label">As seen in</span>
+          <span>Orbital Weekly</span>
+          <span>FEET<sup>™</sup></span>
+          <span>The Kyoto Vertical</span>
+          <span>Lunar Design Review</span>
+          <span>Monocle 2047</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section newsletter" id="newsletter">
+      <div class="container">
+        <div class="news-panel reveal">
+          <div class="news-panel__copy">
+            <p class="kicker kicker--ink">Field signal / every fortnight</p>
+            <h2>Be first through<br><em>the door.</em></h2>
+            <p>Drop alerts, lab notes, and one (1) bad shoe pun every other Thursday. Written by a human, edited by Pip, occasionally interrupted by the moon.</p>
+          </div>
+          <form class="news-form" id="newsForm" novalidate>
+            <label class="sr-only" for="newsEmail">Email address</label>
+            <div class="news-form__row">
+              <input id="newsEmail" name="email" type="email" placeholder="you@somewhere.2047" autocomplete="email" aria-describedby="newsMsg" required>
+              <button class="btn btn--ink" type="submit">Join the list <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="form-msg" id="newsMsg" role="status"></p>
+            <p class="news-form__small">No spam. Unsubscribe with a thought. 24,806 already in orbit.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <div class="foot__top">
+        <div class="foot__brand">
+          <a class="brand brand--foot" href="#top" aria-label="KINETIQ home">
+            <svg class="brand__mark" viewBox="0 0 46 32" aria-hidden="true">
+              <path d="M2 22c0-6 4-9.5 9.5-10.5L15 5l5 2-2.6 6c6 1 9.6 4.1 9.6 10H2Z" fill="currentColor"/>
+              <path d="M2 24.5h28V29H2z" fill="#D9FF43"/>
+            </svg>
+            <span class="brand__type">KINETIQ<span>Sole Labs · 2047</span></span>
+          </a>
+          <p>Footwear for the near-future. Made on Earth from things that fell from the sky.</p>
+          <div class="foot__status"><span class="live-dot live-dot--sm"></span> Flagship open · 09:00–23:00 JST</div>
+        </div>
+
+        <div class="foot__col">
+          <h3>Shop</h3>
+          <button type="button" data-footer-cat="Runners">Runners</button>
+          <button type="button" data-footer-cat="Street">Street</button>
+          <button type="button" data-footer-cat="Court">Court</button>
+          <button type="button" data-footer-cat="Boots">Boots</button>
+          <button type="button" data-footer-cat="Concept">Concept</button>
+        </div>
+        <div class="foot__col">
+          <h3>Explore</h3>
+          <a href="#drops">Drop calendar</a>
+          <a href="#lab">The Lab</a>
+          <a href="#voices">Voices</a>
+          <a href="#newsletter">Field signal</a>
+          <button type="button" data-open-pip>Talk to Pip</button>
+        </div>
+        <div class="foot__col">
+          <h3>Help</h3>
+          <button type="button" data-info="shipping">Shipping &amp; delivery</button>
+          <button type="button" data-info="returns">Returns &amp; exchanges</button>
+          <button type="button" data-info="sizing">Size guide</button>
+          <button type="button" data-info="materials">Materials &amp; care</button>
+          <button type="button" data-info="contact">Contact a human</button>
+        </div>
+        <div class="foot__col foot__col--visit">
+          <h3>Visit</h3>
+          <p>Level 7, Shibuya Vertical<br>Neo-Kyoto, 2047<br>Daily · 09:00–23:00 JST</p>
+          <button type="button" data-info="showroom">Book a fitting <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="foot__word" aria-hidden="true">KINETIQ<span>®</span></div>
+
+      <div class="foot__bottom">
+        <p>© 2047 KINETIQ Sole Labs. All rights reserved, including the right to hover.</p>
+        <div class="foot__legal">
+          <button type="button" data-info="privacy">Privacy</button>
+          <button type="button" data-info="terms">Terms</button>
+          <button type="button" data-info="accessibility">Accessibility</button>
+        </div>
+        <p class="foot__made">Made on Earth <span>✳</span> Assembled in orbit</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer__head">
+      <div><p class="kicker">Secure hold</p><h2 id="cartTitle">Your bag <span class="pill" id="cartDrawerCount">0</span></h2></div>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close bag"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="ship">
+      <div class="ship__row"><span id="shipLabel">Free orbital shipping at $250</span><strong id="shipPct">0%</strong></div>
+      <div class="ship__bar"><i id="shipFill"></i></div>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="sum"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+      <p class="drawer__note">Taxes, duties and orbital levies calculated at checkout. Free 30-day returns, even from low orbit.</p>
+      <button class="btn btn--acid btn--full" type="button" id="checkoutBtn" disabled>Checkout <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn--quiet btn--full" type="button" data-close-drawer>Keep browsing</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="wishDrawer" aria-labelledby="wishTitle" aria-hidden="true">
+    <div class="drawer__head">
+      <div><p class="kicker">Saved for later</p><h2 id="wishTitle">Wishlist <span class="pill" id="wishDrawerCount">0</span></h2></div>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close wishlist"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer__body" id="wishBody"></div>
+    <div class="drawer__foot" id="wishFoot">
+      <p class="drawer__note">Saved pairs are kept in this browser for when your willpower returns.</p>
+      <button class="btn btn--quiet btn--full" type="button" data-close-drawer>Back to the floor</button>
+    </div>
+  </aside>
+
+  <dialog class="modal qv" id="quickView" aria-labelledby="qvName">
+    <div class="modal__panel qv__panel">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Close quick view"><svg class="ic"><use href="#i-close"/></svg></button>
+      <div class="qv__visual">
+        <div class="qv__art" id="qvArt"></div>
+        <span class="qv__stock" id="qvStock"></span>
+        <span class="qv__tech" id="qvTech"></span>
+      </div>
+      <div class="qv__info">
+        <div class="qv__top"><p class="kicker" id="qvCat">Runners</p><span class="rating" id="qvRating"></span></div>
+        <h2 id="qvName">Aero Loop 01</h2>
+        <p class="qv__tag" id="qvTag"></p>
+        <p class="qv__price" id="qvPrice">$248</p>
+        <p class="qv__desc" id="qvDesc"></p>
+
+        <div class="qv__block">
+          <div class="qv__label"><span>Colour</span><em id="qvColorName"></em></div>
+          <div class="swatches" id="qvColors" role="group" aria-label="Choose a colourway"></div>
+        </div>
+
+        <div class="qv__block">
+          <div class="qv__label"><span>Size (US)</span><button class="link" type="button" data-info="sizing">AI-Fit guide</button></div>
+          <div class="sizes" id="qvSizes" role="group" aria-label="Choose a size"></div>
+          <p class="qv__error" id="qvSizeError" role="alert"></p>
+          <p class="qv__fit" id="qvFit"></p>
+        </div>
+
+        <div class="qv__buy">
+          <div class="stepper" aria-label="Quantity">
+            <button type="button" data-qv-qty="-1" aria-label="Decrease quantity"><svg class="ic"><use href="#i-minus"/></svg></button>
+            <span id="qvQty">1</span>
+            <button type="button" data-qv-qty="1" aria-label="Increase quantity"><svg class="ic"><use href="#i-plus"/></svg></button>
+          </div>
+          <button class="btn btn--acid btn--full" type="button" id="qvAdd">Add to bag <span class="btn__price" id="qvAddPrice">$248</span></button>
+          <button class="icon-btn qv__wish" type="button" id="qvWish" aria-label="Save to wishlist" aria-pressed="false"><svg class="ic"><use href="#i-heart"/></svg></button>
+        </div>
+
+        <ul class="specs" id="qvSpecs"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal checkout" id="checkout" aria-labelledby="checkoutTitle">
+    <div class="modal__panel checkout__panel">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Close checkout"><svg class="ic"><use href="#i-close"/></svg></button>
+
+      <div id="checkoutStage">
+        <header class="checkout__head">
+          <p class="kicker">03 / Drop zone</p>
+          <h2 id="checkoutTitle">Almost <em>yours.</em></h2>
+          <p>No real payment is taken. This is a demo checkout with very real satisfaction.</p>
+        </header>
+        <div class="checkout__grid">
+          <form id="checkoutForm" novalidate>
+            <fieldset class="co-fieldset">
+              <legend>Contact</legend>
+              <label class="co-field"><span>Email</span><input id="coEmail" name="email" type="email" autocomplete="email" placeholder="you@somewhere.2047" required><small class="co-error" data-error-for="coEmail"></small></label>
+              <label class="co-field"><span>Full name</span><input id="coName" name="name" type="text" autocomplete="name" placeholder="Yara Okafor" required><small class="co-error" data-error-for="coName"></small></label>
+            </fieldset>
+            <fieldset class="co-fieldset">
+              <legend>Drop coordinates</legend>
+              <label class="co-field"><span>Address</span><input id="coAddress" name="address" type="text" autocomplete="street-address" placeholder="Level 7, Shibuya Vertical" required><small class="co-error" data-error-for="coAddress"></small></label>
+              <div class="co-row">
+                <label class="co-field"><span>City</span><input id="coCity" name="city" type="text" autocomplete="address-level2" placeholder="Neo-Kyoto" required><small class="co-error" data-error-for="coCity"></small></label>
+                <label class="co-field"><span>Postcode</span><input id="coZip" name="zip" type="text" autocomplete="postal-code" placeholder="2047" required><small class="co-error" data-error-for="coZip"></small></label>
+              </div>
+            </fieldset>
+            <fieldset class="co-fieldset">
+              <legend>Payment ritual</legend>
+              <div class="pay-options">
+                <label class="pay"><input type="radio" name="pay" value="Neural Pay" checked><span><b>Neural Pay</b><small>Blink twice</small></span></label>
+                <label class="pay"><input type="radio" name="pay" value="OrbitPay"><span><b>OrbitPay</b><small>2% back in stardust</small></span></label>
+                <label class="pay"><input type="radio" name="pay" value="Lunar Cash"><span><b>Lunar Cash</b><small>On delivery</small></span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn--acid btn--full" type="submit" id="placeOrderBtn">Place order · <span id="checkoutTotal">$0</span></button>
+            <p class="checkout__note">Demo only — no card, no charge, no consequences.</p>
+          </form>
+
+          <aside class="order-sum">
+            <h3>In this orbit</h3>
+            <div id="checkoutItems"></div>
+            <div class="order-sum__lines">
+              <p><span>Subtotal</span><span id="checkoutSub">$0</span></p>
+              <p><span>Orbital shipping</span><span id="checkoutShip">$0</span></p>
+              <p class="order-sum__total"><span>Total</span><span id="checkoutGrand">$0</span></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="checkout-done" id="checkoutDone" hidden>
+        <div class="done-mark" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></div>
+        <p class="kicker">Transmission received</p>
+        <h2>You are in<br>the <em>next drop.</em></h2>
+        <p class="done-copy">Your order is being fabricated. A courier named <b>Dax</b> will ping you when the parcel enters your gravity well. Pip has already taken a personal interest.</p>
+        <p class="done-order">Order <strong id="orderNumber">KQ-2047-0000</strong> <span id="orderTotal">$0</span></p>
+        <ul class="done-list" id="doneList"></ul>
+        <div class="done-actions">
+          <button class="btn btn--acid" type="button" data-close-dialog>Keep exploring</button>
+          <button class="btn btn--ghost" type="button" data-open-pip>Ask Pip about my order</button>
+        </div>
+        <p class="done-small">A fake receipt is on its way to a fake inbox. This demo stores nothing outside your browser.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal info" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="modal__panel info__panel">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Close information"><svg class="ic"><use href="#i-close"/></svg></button>
+      <p class="kicker" id="infoKicker">Field notes</p>
+      <h2 id="infoTitle">Shipping</h2>
+      <div class="info__body" id="infoBody"></div>
+      <div class="info__actions">
+        <button class="btn btn--acid" type="button" id="infoPipBtn">Ask Pip about this <svg class="ic ic--r"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--quiet" type="button" data-close-dialog>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="pipdock" id="pipDock">
+    <div class="pip-bubble" id="pipBubble" hidden>
+      <button class="pip-bubble__x" type="button" id="pipBubbleX" aria-label="Dismiss Pip's message"><svg class="ic"><use href="#i-close"/></svg></button>
+      <p><b>Pip</b> <span id="pipBubbleText">Hi. I know where every good size is hiding. Want me to find your pair?</span></p>
+      <div class="pip-bubble__actions">
+        <button class="btn btn--acid btn--sm" type="button" data-open-pip>Yes, help me</button>
+        <button class="link" type="button" id="pipBubbleLater">Just browsing</button>
+      </div>
+    </div>
+    <div class="pip-orb-wrap">
+      <span class="pip-label" aria-hidden="true">Pip</span>
+      <button class="pip-orb is-happy" type="button" id="pipOrb" aria-label="Open chat with Pip, your sole concierge" aria-expanded="false" aria-controls="pipChat">
+        <span class="pip-orb__ring" aria-hidden="true"></span>
+        <span class="pip-orb__antenna" aria-hidden="true"></span>
+        <span class="pip-orb__body" aria-hidden="true">
+          <span class="pip-orb__face">
+            <span class="pip-eye pip-eye--l"></span>
+            <span class="pip-eye pip-eye--r"></span>
+            <span class="pip-mouth"></span>
+          </span>
+        </span>
+        <span class="pip-orb__spark" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <section class="chat" id="pipChat" aria-label="Chat with Pip, the KINETIQ concierge" aria-hidden="true">
+    <header class="chat__head">
+      <div class="chat__id">
+        <span class="chat__orb" aria-hidden="true"><i class="chat-eye"></i><i class="chat-eye"></i><i class="chat-mouth"></i></span>
+        <div><h2>Pip</h2><p><span class="live-dot live-dot--sm"></span> SoleOS concierge · online</p></div>
+      </div>
+      <div class="chat__tools">
+        <button class="icon-btn icon-btn--sm" type="button" data-pip-action="tour" aria-label="Start a tour of the store" title="Tour the floor"><svg class="ic"><use href="#i-compass"/></svg></button>
+        <button class="icon-btn icon-btn--sm" type="button" id="chatClose" aria-label="Minimise chat"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <div class="chat__log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="chat__typing" id="chatTyping" hidden><span class="chat__dots" aria-hidden="true"><i></i><i></i><i></i></span> Pip is tuning in</div>
+    <div class="chat__chips" id="chatChips" aria-label="Quick replies"></div>
+    <form class="chat__form" id="chatForm">
+      <label class="sr-only" for="chatInput">Message Pip</label>
+      <input id="chatInput" type="text" placeholder="Ask Pip anything…" autocomplete="off" maxlength="200">
+      <button type="submit" aria-label="Send message"><svg class="ic"><use href="#i-send"/></svg></button>
+    </form>
+    <p class="chat__note">Rule-based demo concierge · nothing leaves this page</p>
+  </section>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">This shop is animated with JavaScript. Enable it to meet Pip and browse the floor.</div>
+  </noscript>
+
+  <script src="js/products.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

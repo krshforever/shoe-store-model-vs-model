@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# dependencies / builds (neither entry needs one — safety net only)
+node_modules/
+dist/
+build/
+
+# local servers / logs
+*.log
+nohup.out
+
+# secrets / env (never commit)
+.env
+.env.*
+!.env.example

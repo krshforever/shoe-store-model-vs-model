@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBITSTRIDE 2047 — Shoes That Think Ahead</title>
+<meta name="description" content="Self-lacing, levitating, mood-reactive footwear from 2047. Fitted by AI, made from lunar recycled materials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to shop</a>
+
+<div class="ticker" aria-label="Live activity">
+  <span class="ticker-label">&#9679; LIVE</span>
+  <div class="ticker-viewport"><p id="tickerText">Yuki in Neo-Kyoto just grabbed the LEVITRON GHOST &mdash; size 9</p></div>
+  <span class="ticker-right" id="tickerStock">AEROLACE X1 &middot; 23 left</span>
+</div>
+
+<header class="nav" id="top">
+  <a class="logo" href="#home" aria-label="Orbitstride home"><span class="logo-mark">O</span> ORBIT<span>STRIDE</span><small>2047</small></a>
+  <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#drops">Drops</a><a href="#shop">Shop</a><a href="#lab">The Lab</a><a href="#reviews">Reviews</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="navSearchBtn" aria-label="Search the shop">&#128269;<span class="sr">Search</span></button>
+    <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">&#9825;<span class="count-pill" id="wishlistCount">0</span></button>
+    <button class="icon-btn cart-icon" id="cartBtn" aria-label="Open cart">&#128722;<span class="count-pill" id="cartCount">0</span></button>
+    <a class="btn btn-lime btn-sm nav-cta" href="#shop">Shop 2047</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+  <div class="hero-copy reveal">
+    <p class="eyebrow"><span class="dot-live"></span> DROP 047 &middot; LIVE NOW &middot; SHIPS FROM ORBITAL HUB 3</p>
+    <h1>Shoes that<br>think <em>ahead</em><br>of you<span class="h1-dot">.</span></h1>
+    <p class="hero-sub">Self-lacing. Levitating. Mood-reactive. Built in 2047 from recycled lunar materials &mdash; fitted to your feet by AI before you even step in. This is not a catalog. This store is alive.</p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn btn-lime btn-lg">Shop the drop &#8595;</a>
+      <button class="btn btn-ghost btn-lg" id="heroMeetNova">Meet Nova, your stylist &#10022;</button>
+    </div>
+    <div class="hero-colors" aria-label="Recolor hero shoe">
+      <span>Hero colour:</span>
+      <button class="hero-dot active" data-hero-color="0" aria-label="Acid lime hero colour" style="background:#C8FF2E"></button>
+      <button class="hero-dot" data-hero-color="1" aria-label="Solar orange hero colour" style="background:#FF5A1F"></button>
+      <button class="hero-dot" data-hero-color="2" aria-label="Arctic teal hero colour" style="background:#17C3B2"></button>
+      <button class="hero-dot" data-hero-color="3" aria-label="Bone white hero colour" style="background:#F3EFE3"></button>
+    </div>
+    <div class="stats-strip" aria-label="Store statistics">
+      <div><strong data-count="48000">0</strong><span>runners worldwide</span></div>
+      <div><strong><span data-count="49" data-decimal="1">0</span>/5</strong><span>avg. rating</span></div>
+      <div><strong>0.3s</strong><span>self-lace time</span></div>
+      <div><strong>2047</strong><span>est. in the future</span></div>
+    </div>
+  </div>
+  <div class="hero-stage reveal" id="heroStage">
+    <div class="orbit-ring ring1" aria-hidden="true"></div><div class="orbit-ring ring2" aria-hidden="true"></div>
+    <div class="hero-shoe-wrap" id="heroTilt">
+      <div id="heroShoe"></div>
+      <p class="hero-shoe-name" id="heroShoeName">LEVITRON GHOST &middot; Concept &middot; $499</p>
+    </div>
+    <div class="float-chip chip-a">&#129513; Self-lacing<br><small>fits in 0.3s</small></div>
+    <div class="float-chip chip-b">&#127912; Mood-reactive<br><small id="heroMoodChip">feeling: electric lime</small></div>
+    <div class="float-chip chip-c">&#128640; Levitating sole<br><small>2cm hover</small></div>
+    <div class="hero-thumbs" id="heroThumbs" aria-label="Featured shoes"></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+  <span>SELF-LACING &#10022; LEVITATING RUNNERS &#10022; MOOD-REACTIVE UPPERS &#10022; LUNAR RECYCLED &#10022; AI-FITTED SIZES &#10022; HOLOGRAPHIC LACES &#10022; FREE SHIPPING OVER $120 &#10022;</span>
+  <span>SELF-LACING &#10022; LEVITATING RUNNERS &#10022; MOOD-REACTIVE UPPERS &#10022; LUNAR RECYCLED &#10022; AI-FITTED SIZES &#10022; HOLOGRAPHIC LACES &#10022; FREE SHIPPING OVER $120 &#10022;</span>
+</div></div>
+
+<!-- DROPS -->
+<section class="section drops" id="drops">
+  <div class="section-head reveal">
+    <div><p class="eyebrow dark">Next drop</p><h2>GRAVITY-9 lands soon</h2><p class="section-sub">Our first fully levitating concept shoe. 300 pairs. When they are gone, they are gone &mdash; until 2048.</p></div>
+    <div class="countdown" aria-label="Countdown to Gravity-9 drop" role="timer">
+      <div><strong id="cdD">00</strong><span>days</span></div><div><strong id="cdH">00</strong><span>hrs</span></div><div><strong id="cdM">00</strong><span>min</span></div><div><strong id="cdS">00</strong><span>sec</span></div>
+    </div>
+  </div>
+  <div class="drop-grid reveal" id="dropGrid"></div>
+</section>
+
+<!-- SHOP -->
+<section class="section shop-section" id="shop">
+  <div class="section-head reveal">
+    <div><p class="eyebrow dark">The shop &middot; 2047 catalogue</p><h2>Pick your future</h2><p class="section-sub">Filter, search, sort &mdash; or just ask Nova (bottom-right). She will do the legwork and even add it to your cart.</p></div>
+    <p class="results-count" id="resultsCount" aria-live="polite"></p>
+  </div>
+  <div class="toolbar reveal" role="search">
+    <label class="search-box"><span aria-hidden="true">&#128269;</span><input id="searchInput" type="search" placeholder="Search shoes, tech, vibes... e.g. levitating" aria-label="Search products"></label>
+    <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+    <div class="toolbar-selects">
+      <label>Sort <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+      <label>Size <select id="sizeFilter" aria-label="Filter by size"><option value="">Any size</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></label>
+    </div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+  <div class="empty-state" id="emptyState" hidden><p class="empty-emoji">&#128044;</p><h3>Nothing matches... yet</h3><p>Try a different search, or ask Nova &mdash; she loves a challenge.</p><button class="btn btn-lime" id="clearFiltersBtn">Clear all filters</button></div>
+</section>
+
+<!-- LAB -->
+<section class="section lab" id="lab">
+  <div class="section-head reveal"><div><p class="eyebrow">Inside the lab</p><h2>Technology you can feel</h2><p class="section-sub">Four systems, zero gimmicks. Every pair is stress-tested in our zero-G chamber in Neo-Kyoto.</p></div></div>
+  <div class="lab-grid">
+    <article class="lab-card reveal"><div class="lab-icon" aria-hidden="true">&#129513;</div><h3>AutoLace Neural</h3><p>Laces tighten asymmetrically to your gait in 0.3 seconds. No bending. No knots. No excuses.</p><div class="meter"><span data-bar="96"></span></div><p class="meter-label"><strong data-count="96">0</strong>% wear-aware fit accuracy</p></article>
+    <article class="lab-card reveal"><div class="lab-icon" aria-hidden="true">&#127912;</div><h3>MoodReactive Upper</h3><p>Micro-pigment threads shift colour with your heart rate and the weather. Calm? Teal. Winning? Lime.</p><div class="meter"><span data-bar="88"></span></div><p class="meter-label"><strong data-count="88">0</strong>% energy returned per stride</p></article>
+    <article class="lab-card reveal"><div class="lab-icon" aria-hidden="true">&#127758;</div><h3>LunarCycle Material</h3><p>Woven from recycled lunar regolith composite. Lighter than ocean plastic, tougher than titanium mesh.</p><div class="meter"><span data-bar="100"></span></div><p class="meter-label"><strong data-count="100">0</strong>% recycled &middot; 0 virgin material</p></article>
+    <article class="lab-card reveal"><div class="lab-icon" aria-hidden="true">&#127777;</div><h3>ClimaAdapt Sole</h3><p>Phase-change sole holds your foot at 21&deg;C from Arctic drops to desert noon. Tested at -18&deg;C.</p><div class="meter"><span data-bar="92"></span></div><p class="meter-label"><strong data-count="92">0</strong>% thermal regulation range</p></article>
+  </div>
+</section>
+
+<!-- REVIEWS + NEWSLETTER -->
+<section class="section reviews" id="reviews">
+  <div class="section-head reveal"><div><p class="eyebrow dark">From the future, verified</p><h2>People are talking</h2></div></div>
+  <div class="review-grid reveal">
+    <blockquote><p class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;My AEROLACE tightened itself mid-stride on a rainy night run in Busan. I gasped out loud. My running club thinks I bought magic.&rdquo;</p><footer><strong>Yuki T.</strong> <span>Neo-Kyoto &middot; Marathoner &middot; LEVITRON GHOST</span></footer></blockquote>
+    <blockquote><p class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Nova sized me from a photo of my old trainers. Size 9.5, perfect. The MOODSHIFT turned orange the minute I won my final. Worth every credit.&rdquo;</p><footer><strong>Marcus D.</strong> <span>Berlin &middot; Court player &middot; COURT ZERO-G</span></footer></blockquote>
+    <blockquote><p class="stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Wore the CLIMAFLEX boots through a -10&deg; hike and a heated train home. Feet stayed smug the entire time. Shipping took two days, absurd.&rdquo;</p><footer><strong>Priya S.</strong> <span>Toronto &middot; Trail guide &middot; CLIMAFLEX</span></footer></blockquote>
+  </div>
+  <div class="newsletter reveal" id="newsletterBox">
+    <div><h3>Get Drop 048 first</h3><p>One email per drop. No spam from the past. Unsubscribe anytime.</p></div>
+    <form id="newsletterForm" novalidate>
+      <label class="sr" for="newsletterEmail">Email address</label>
+      <input id="newsletterEmail" type="email" placeholder="you@orbitmail.2047" autocomplete="email">
+      <button class="btn btn-ink" type="submit">Join the list</button>
+      <p class="form-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><a class="logo light" href="#home"><span class="logo-mark">O</span> ORBIT<span>STRIDE</span></a><p>Footwear from 2047, fitted to you today. Designed in Neo-Kyoto, worn everywhere.</p></div>
+    <nav aria-label="Shop links"><h4>Shop</h4><a href="#shop" data-filter-link="Runners">Runners</a><a href="#shop" data-filter-link="Street">Street</a><a href="#shop" data-filter-link="Court">Court</a><a href="#shop" data-filter-link="Boots">Boots</a><a href="#shop" data-filter-link="Concept">Concept</a></nav>
+    <nav aria-label="Help links"><h4>Help</h4><a href="#lab">Our tech</a><a href="#reviews">Reviews</a><a href="#drops">Next drop</a><button class="footer-link-btn" id="footerNovaBtn">Ask Nova anything</button></nav>
+    <div><h4>Orbital Hub 3</h4><p>90 Neon Arcade, Neo-Kyoto<br>Mon&ndash;Fri 9:00&ndash;21:00<br>Sat 10:00&ndash;20:00<br>Sun 11:00&ndash;18:00 (GMT+2047)</p></div>
+  </div>
+  <p class="footer-bottom">&copy; 2047 ORBITSTRIDE Industries. All rights reserved across all timelines. <span>Made with recycled lunar pixels.</span></p>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h3>Your cart <span id="drawerCount"></span></h3><button class="icon-btn" id="closeCartBtn" aria-label="Close cart">&#10005;</button></div>
+  <div class="ship-progress"><p id="shipMsg">Free shipping over $120</p><div class="ship-bar"><span id="shipBarFill"></span></div></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <p class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></p>
+    <p class="drawer-note">Taxes calculated in 2047. Shipping free over $120.</p>
+    <button class="btn btn-lime btn-block" id="checkoutBtn">Checkout &#8594;</button>
+    <button class="btn btn-ghost btn-block" id="continueBtn">Keep shopping</button>
+  </div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-wrap" id="quickViewWrap" hidden>
+  <div class="modal quick-modal" role="dialog" aria-modal="true" aria-labelledby="qvName">
+    <button class="icon-btn modal-close" id="qvClose" aria-label="Close quick view">&#10005;</button>
+    <div class="qv-visual"><div id="qvShoe"></div><span class="badge" id="qvBadge"></span></div>
+    <div class="qv-body">
+      <p class="qv-cat" id="qvCat"></p><h3 id="qvName"></h3>
+      <p class="qv-rating" id="qvRating"></p><p class="qv-desc" id="qvDesc"></p>
+      <p class="label-sm">Colour: <strong id="qvColorName"></strong></p><div class="swatches" id="qvSwatches"></div>
+      <p class="label-sm">Size (US) <span class="req">* required</span></p><div class="size-grid" id="qvSizes"></div>
+      <p class="size-msg" id="qvSizeMsg" role="alert"></p>
+      <div class="qv-row"><label>Qty <input type="number" id="qvQty" value="1" min="1" max="9" aria-label="Quantity"></label><p class="qv-price" id="qvPrice"></p></div>
+      <p class="qv-stock" id="qvStock"></p>
+      <div class="qv-actions"><button class="btn btn-lime" id="qvAddBtn">Add to cart</button><button class="btn btn-ghost" id="qvWishBtn" aria-label="Toggle wishlist for this shoe">&#9825; Wishlist</button></div>
+      <h4>Tech specs</h4><ul class="specs" id="qvSpecs"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-wrap" id="checkoutWrap" hidden>
+  <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <button class="icon-btn modal-close" id="coClose" aria-label="Close checkout">&#10005;</button>
+    <div id="checkoutFormBox">
+      <h3 id="coTitle">Checkout &middot; 2047</h3><p class="section-sub">Demo checkout &mdash; no real payment. Fictional credits only.</p>
+      <form id="checkoutForm" novalidate>
+        <label>Full name<input id="coName" type="text" placeholder="Nova Runner" autocomplete="name"></label>
+        <label>Email<input id="coEmail" type="email" placeholder="you@orbitmail.2047" autocomplete="email"></label>
+        <label>Address<input id="coAddress" type="text" placeholder="12 Hover Lane, Neo-Kyoto" autocomplete="street-address"></label>
+        <div class="co-two"><label>Card number<input id="coCard" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242"></label><label>CVC<input id="coCvc" type="text" inputmode="numeric" placeholder="204"></label></div>
+        <p class="form-msg" id="coMsg" role="alert"></p>
+        <div class="co-summary" id="coSummary"></div>
+        <button class="btn btn-lime btn-block btn-lg" type="submit" id="payBtn">Pay securely (demo)</button>
+      </form>
+    </div>
+    <div id="orderConfirmBox" hidden>
+      <p class="confirm-emoji" aria-hidden="true">&#127881;</p><h3>Order confirmed!</h3>
+      <p>Order <strong id="orderNumber"></strong> is being laced up by our robots.</p>
+      <p class="section-sub" id="orderDetail"></p>
+      <button class="btn btn-lime btn-block" id="confirmDoneBtn">Back to the future shop</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOVA AGENT -->
+<div class="nova-zone">
+  <div class="nova-bubble" id="novaBubble" hidden><p id="novaBubbleText">Hi! I am Nova. Need a perfect pair?</p><button id="novaBubbleOpen">Chat &#8594;</button></div>
+  <button class="nova-fab mood-happy" id="novaFab" aria-label="Open Nova, your AI shoe stylist">
+    <span class="nova-bot" aria-hidden="true"><span class="nova-antenna"></span><span class="nova-face"><span class="nova-eye eye-l"></span><span class="nova-eye eye-r"></span><span class="nova-mouth"></span><span class="nova-cheek cheek-l"></span><span class="nova-cheek cheek-r"></span></span></span>
+    <span class="nova-fab-label">Nova</span><span class="nova-pulse" aria-hidden="true"></span>
+  </button>
+</div>
+<section class="nova-panel" id="novaPanel" aria-label="Chat with Nova" aria-hidden="true">
+  <header class="nova-panel-head">
+    <span class="nova-mini mood-happy" id="novaMini" aria-hidden="true"><span class="nova-face small"><span class="nova-eye eye-l"></span><span class="nova-eye eye-r"></span><span class="nova-mouth"></span></span></span>
+    <div><strong>Nova</strong><small id="novaStatus">AI stylist &middot; online &middot; loves a good sprint</small></div>
+    <button class="icon-btn" id="novaClose" aria-label="Close chat">&#10005;</button>
+  </header>
+  <div class="nova-messages" id="novaMessages" aria-live="polite"></div>
+  <div class="nova-chips" id="novaChips"></div>
+  <form class="nova-input" id="novaForm"><label class="sr" for="novaText">Message Nova</label><input id="novaText" type="text" placeholder="Ask Nova... e.g. runners under $250" autocomplete="off"><button class="btn btn-lime btn-sm" type="submit" aria-label="Send message">Send</button></form>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
